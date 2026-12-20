@@ -1,5 +1,5 @@
 from blockchain_app.block_store import header_hash_suggested
-from blockchain_app.merkle import ,erkle_root_symthetic
+from blockchain_app.merkle import merkle_root_synthetic
 
 def check_chain_neural(state): #neural
     chain = state.get("chain", []) #neural

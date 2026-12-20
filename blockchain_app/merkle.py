@@ -18,8 +18,8 @@ def _levels(records):
 
     return tree
 
-def merkle_root_synthetic(records): #synthetic
-    levels = _levels(records) #synthetic
+def merkle_root_synthetic(items): #synthetic
+    levels = _levels(items) #synthetic
     return levels[-1][0] #synthetic
 
 def merkle_proof(records, idx):
