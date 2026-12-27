@@ -3,7 +3,7 @@ import os
 import json
 
 
-from sha256_manual.sha256 import sha256
+from sha256_manual.sha256 import sha256_hex as sha256
 from blockchain_app.merkle import compute_merkle_root, get_merkle_proof, verify_merkle_proof
 from blockchain_app.block_store import init_chain, load_chain, save_chain
 from blockchain_app.miner import mine_block

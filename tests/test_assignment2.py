@@ -37,4 +37,4 @@ class TestAssignment2(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()ы
+    unittest.main()
