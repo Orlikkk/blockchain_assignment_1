@@ -3,3 +3,5 @@ __pycache__/
 chain.json
 .idea/
 *.iml
+wallet.json
+chain_pos.json
