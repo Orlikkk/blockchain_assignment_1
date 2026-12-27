@@ -15,5 +15,10 @@ def sign(message, private_key):
 
 def verify(message, signature, public_key):
     _, n = public_key
+    if type(signature) is not int or signature < 0 or signature >= n:
+        return False
     m = _msg_to_num(message, n)
-    return encrypt_int(signature, public_key) == m
+    try:
+        return encrypt_int(signature, public_key) == m
+    except ValueError:
+        return False
