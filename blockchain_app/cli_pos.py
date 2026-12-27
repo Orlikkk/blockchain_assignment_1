@@ -14,7 +14,13 @@ from blockchain_app.tx_utxo import (
     validate_tx,
 )
 from blockchain_app.verifier_pos import run_attacks, verify_chain
-from blockchain_app.wallet import create_account, load_wallet, short_address
+from blockchain_app.wallet import create_account, load_wallet
+
+
+def _short_address(addr):
+    if not addr:
+        return ""
+    return f"{addr[:8]}...{addr[-6:]}" if len(addr) > 16 else addr
 
 
 def print_menu(chain_file, wallet_file, count):
@@ -45,20 +51,20 @@ def run_cli(chain_file="chain_pos.json", wallet_file="wallet.json"):
         if cmd == "1":
             acc = create_account("Victor", wallet_file)
             init_chain(chain_file, acc["address"], 50)
-            print(f"Initialized Victor ({short_address(acc['address'])}) locked=50")
+            print(f"Initialized Victor ({_short_address(acc['address'])}) locked=50")
         elif cmd == "2":
             name = input("Name: ").strip()
             acc = create_account(name, wallet_file)
             state = load_chain(chain_file)
             state["pending"].append(make_special_tx("faucet", acc["address"], 100, False, "faucet"))
             save_chain(chain_file, state)
-            print(f"Created {name} ({short_address(acc['address'])})")
+            print(f"Created {name} ({_short_address(acc['address'])})")
         elif cmd == "3":
             state = load_chain(chain_file)
             utxo = build_utxo(state["chain"])
             for name, acc in wallet["accounts"].items():
                 av, lk = get_balances(utxo, acc["address"])
-                print(f"Account: {name} ({short_address(acc['address'])}) | Available: {av} | Locked: {lk}")
+                print(f"Account: {name} ({_short_address(acc['address'])}) | Available: {av} | Locked: {lk}")
         elif cmd == "4":
             name = input("Account name: ").strip()
             acc = wallet["accounts"].get(name)
@@ -152,12 +158,12 @@ def run_cli(chain_file="chain_pos.json", wallet_file="wallet.json"):
             if not ok:
                 print(res)
             else:
-                print(f"Block #{res['index']} by {short_address(res['validator'])} | hash={res['hash'][:16]}...")
+                print(f"Block #{res['index']} by {_short_address(res['validator'])} | hash={res['hash'][:16]}...")
         elif cmd == "8":
             idx = int(input("Block index: ").strip())
             state = load_chain(chain_file)
             blk = state["chain"][idx]
-            print(f"Index: {blk['index']} | Time: {blk['timestamp']} | Validator: {short_address(blk['validator'])}")
+            print(f"Index: {blk['index']} | Time: {blk['timestamp']} | Validator: {_short_address(blk['validator'])}")
             print(f"Hash: {blk['hash']} | Prev: {blk['prev_hash']} | Merkle: {blk['merkle_root']}")
             print(f"Transactions ({len(blk['transactions'])}): {blk['transactions']}")
         elif cmd == "9":
