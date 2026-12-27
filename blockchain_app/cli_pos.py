@@ -8,8 +8,8 @@ from blockchain_app.tx_utxo import (
     build_signed_tx,
     build_utxo,
     get_balances,
+    get_tx_id as tx_id,
     make_special_tx,
-    tx_id,
     tx_payload,
     validate_tx,
 )
